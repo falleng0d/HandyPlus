@@ -154,6 +154,11 @@ local-all: local-build
 	just local-verify
 	just local-restart
 
+# Build, back up settings, install, verify, and relaunch HandyPlus.
+[windows]
+local-all:
+	powershell.exe -NoLogo -NoProfile -File scripts/install-windows-local.ps1
+
 # Remove only the local-development launch daemon and helper.
 [macos]
 local-uninstall-helper:
